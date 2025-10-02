@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>v-for - Lista de Frutas</title>
+  <script src="https://unpkg.com/vue@3"></script>
+</head>
+<body>
+  <div id="app">
+    <h2>Lista de Frutas:</h2>
+    <ul>
+      <li v-for="(fruta, index) in frutas" :key="index">
+        {{ index + 1 }}. {{ fruta }}
+      </li>
+    </ul>
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+
+    createApp({
+      data() {
+        return {
+          frutas: ['Maçã', 'Banana', 'Laranja', 'Melancia']
+        };
+      }
+    }).mount('#app');
+  </script>
+</body>
+</html>
